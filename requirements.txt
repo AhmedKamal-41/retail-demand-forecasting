@@ -1,0 +1,17 @@
+pandas
+numpy
+scikit-learn
+xgboost
+lightgbm
+prophet
+torch
+torchvision
+statsmodels
+plotly
+streamlit
+joblib
+mlflow
+matplotlib
+seaborn
+kaggle
+pmdarima

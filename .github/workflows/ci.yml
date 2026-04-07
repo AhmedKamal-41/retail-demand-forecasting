@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('requirements.txt') }}
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Check all imports
+        run: |
+          python -c "
+          import pandas, numpy, sklearn, xgboost
+          import torch, statsmodels, plotly
+          import streamlit, joblib, mlflow
+          print('All imports OK')
+          "
+
+      - name: Lint all src files
+        run: |
+          python -m py_compile src/load_data.py
+          python -m py_compile src/features.py
+          python -m py_compile src/train_prophet.py
+          python -m py_compile src/train_arima.py
+          python -m py_compile src/train_xgboost.py
+          python -m py_compile src/train_lstm.py
+          python -m py_compile src/ensemble.py
+          python -m py_compile src/evaluate.py
+          python -m py_compile app.py
+          echo "All files compile clean"

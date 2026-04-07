@@ -1,0 +1,16 @@
+time-series
+forecasting
+demand-forecasting
+retail-analytics
+prophet
+arima
+xgboost
+lstm
+pytorch
+mlflow
+streamlit
+python
+machine-learning
+deep-learning
+ensemble-learning
+inventory-optimization

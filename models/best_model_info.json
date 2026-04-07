@@ -1,0 +1,12 @@
+{
+  "best_model": "prophet",
+  "mape": 21.9926,
+  "rmse": 4.4832,
+  "baseline_mape": 27.042,
+  "trained_on": "2026-04-05",
+  "store": 1,
+  "item": 1,
+  "dollar_savings": 1310.19,
+  "forecast_horizon": 90,
+  "model_file": "prophet_s1_i1.pkl"
+}
